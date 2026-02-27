@@ -3,6 +3,7 @@ from fastapi.responses import JSONResponse, HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from langchain_core.prompts import PromptTemplate
 from langchain_text_splitters import RecursiveCharacterTextSplitter
+from langchain_community.chat_models import ChatOllama
 from langchain_openai import ChatOpenAI
 from dotenv import load_dotenv
 import os
@@ -30,9 +31,14 @@ Respond in clear paragraphs. Avoid jargon where possible.
 """
 
 # Initialize LLM
-llm = ChatOpenAI(
-    temperature=0.2,
-    model="gpt-4o-mini"
+#llm = ChatOpenAI(
+ #   temperature=0.2,
+  #  model="gpt-4o-mini"
+#)
+llm = ChatOllama(
+    model="llama3",
+    base_url="http://localhost:11434",
+    temperature=0.2
 )
 
 
@@ -111,3 +117,4 @@ if __name__ == "__main__":
     import uvicorn
     port = int(os.getenv("PORT", 8000))
     uvicorn.run(app, host="0.0.0.0", port=port)
+
